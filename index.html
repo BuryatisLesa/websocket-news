@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Новости</title>
+</head>
+<body>
+  <h1>Новости</h1>
+  <div id="messages"></div>
+
+  <script>
+    const ws = new WebSocket("ws://" + window.location.host + "/ws");
+
+    ws.onmessage = (event) => {
+      const div = document.getElementById("messages");
+      const p = document.createElement("p");
+      p.textContent = event.data;
+      div.appendChild(p);
+    };
+
+    ws.onopen = () => console.log("Соединение установлено");
+    ws.onclose = () => console.log("Соединение закрыто");
+  </script>
+</body>
+</html>
